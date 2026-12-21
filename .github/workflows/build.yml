@@ -1,0 +1,65 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Abhängigkeiten installieren
+        run: python -m pip install -r requirements.txt pyinstaller
+
+      - name: Kerntests (blockierend)
+        run: python -m unittest discover -s tests -v
+
+      - name: GUI-Rauchtest (nicht blockierend)
+        continue-on-error: true
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tests/smoke_gui.py smoke-out
+
+      - name: EXE bauen
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name Disk-Atlas-MK1
+          --icon assets/icon.ico
+          run_disk_atlas.py
+
+      - name: ZIP packen
+        shell: pwsh
+        run: |
+          $v = python -c "from disk_atlas import __version__; print(__version__)"
+          $name = "Disk-Atlas-MK1-v$v-windows"
+          New-Item -ItemType Directory -Force -Path "package/$name" | Out-Null
+          Copy-Item dist/Disk-Atlas-MK1.exe "package/$name/"
+          Copy-Item README.md "package/$name/"
+          Compress-Archive -Path "package/$name/*" -DestinationPath "$name.zip"
+          "ZIP_NAME=$name.zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "APP_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Disk-Atlas-MK1-v${{ env.APP_VERSION }}-windows
+          path: |
+            ${{ env.ZIP_NAME }}
+            dist/Disk-Atlas-MK1.exe
+
+      - name: Release veröffentlichen (nur bei Tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP_NAME }}
