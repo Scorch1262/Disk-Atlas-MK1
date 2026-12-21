@@ -1,9 +1,29 @@
-# Disk-Atlas-MK1 (v1.1.0)
+# Disk-Atlas-MK1 (v1.1.1)
 
 Lokales Windows-Programm (eine einzelne `.exe`, keine Web-App), das ein Laufwerk
 oder einen Ordner einliest und den belegten Speicherplatz als Ringdiagramm
 darstellt – nach dem Vorbild von DaisyDisk. Design wie die übrigen Dashboards
 (dunkel, Amber-/Teal-Akzente).
+
+## Bilder
+
+Laufwerksübersicht – Klick auf „Scannen“ liest das Laufwerk ein:
+
+![Laufwerksübersicht](docs/images/1-start.png)
+
+Ringdiagramm mit Inhaltsliste. Freier Speicher ist schraffiert, nicht lesbarer Platz kreuzschraffiert:
+
+![Sunburst-Diagramm](docs/images/2-diagramm.png)
+
+Hover zeigt Name, Größe, Anteil und Dateianzahl in der Mitte:
+
+![Hover-Anzeige](docs/images/3-hover.png)
+
+Nach einem Klick auf ein Segment wird in den Ordner gezoomt; gesammelte Objekte landen im Sammelfach:
+
+![Zoom und Sammelfach](docs/images/4-sammelfach.png)
+
+*Die Bilder zeigen Beispieldaten (`--demo`), keine echten Laufwerke.*
 
 ## Funktionen
 
@@ -65,10 +85,12 @@ python run_disk_atlas.py --demo     # Beispieldaten, es wird nichts gelesen/gel�
 ```
 .github/workflows/build.yml   GitHub-Actions-Build (Windows-exe + ZIP)
 assets/                       Icon (ico/png)
+docs/images/                  Bilder für diese README
 disk_atlas/                   Programmcode (Scanner, Diagramm, Oberfläche)
 tests/                        Kerntests + GUI-Rauchtest
 offline-kit/                  Offline-Build-Kit (Mac-Download + Win10-Build)
 tools/make_icon.py            erzeugt das Icon neu
+tools/make_screenshots.py     erzeugt die README-Bilder aus Beispieldaten
 run_disk_atlas.py             Startdatei
 requirements.txt, build_windows.cmd
 ```

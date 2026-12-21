@@ -47,6 +47,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "package/$name" | Out-Null
           Copy-Item dist/Disk-Atlas-MK1.exe "package/$name/"
           Copy-Item README.md "package/$name/"
+          Copy-Item docs "package/$name/docs" -Recurse
           Compress-Archive -Path "package/$name/*" -DestinationPath "$name.zip"
           "ZIP_NAME=$name.zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "APP_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
