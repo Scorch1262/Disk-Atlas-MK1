@@ -1,4 +1,4 @@
-# Disk-Atlas-MK1 (v1.0.0)
+# Disk-Atlas-MK1 (v1.1.0)
 
 Lokales Windows-Programm (eine einzelne `.exe`, keine Web-App), das ein Laufwerk
 oder einen Ordner einliest und den belegten Speicherplatz als Ringdiagramm
@@ -43,7 +43,13 @@ darstellt – nach dem Vorbild von DaisyDisk. Design wie die übrigen Dashboards
 3. Fertige ZIP unter **Artifacts** herunterladen. Mit einem Tag `v1.0.0` wird zusätzlich
    ein Release mit der ZIP angelegt.
 
-Lokal unter Windows: `build_windows.cmd` ausführen → `dist\Disk-Atlas-MK1.exe`.
+Lokal unter Windows (mit Internet): `build_windows.cmd` ausführen → `dist\Disk-Atlas-MK1.exe`.
+
+## Offline-Build-Kit (Mac lädt, Windows 10 baut)
+
+Ordner `offline-kit/`: erst `1_Mac_Pakete_laden.command` auf dem Mac, dann den ganzen Ordner
+auf den Windows-10-Rechner kopieren und `2_Win10_exe_bauen.cmd` starten. Details in
+`offline-kit/LIESMICH.md`.
 
 ## Starten aus dem Quelltext
 
@@ -61,6 +67,7 @@ python run_disk_atlas.py --demo     # Beispieldaten, es wird nichts gelesen/gel�
 assets/                       Icon (ico/png)
 disk_atlas/                   Programmcode (Scanner, Diagramm, Oberfläche)
 tests/                        Kerntests + GUI-Rauchtest
+offline-kit/                  Offline-Build-Kit (Mac-Download + Win10-Build)
 tools/make_icon.py            erzeugt das Icon neu
 run_disk_atlas.py             Startdatei
 requirements.txt, build_windows.cmd
